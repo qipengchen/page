@@ -21,7 +21,8 @@ export interface Publication {
   id: string;
   citation: string; // Full citation text
   doi?: string;
-  year: number;
+  year?: number;
+  category?: "under-review" | "in-press" | "chapter";
   title: string; // Extracted title for emphasis if needed
   jcr?: string;
   cas?: string;

@@ -19,9 +19,9 @@ export const PROFILE: ProfileData = {
     linkedin: "https://www.linkedin.com/in/qipeng-chen-604528271/"
   },
   scholar: {
-    citations: 75,
-    hIndex: 5,
-    i10Index: 2
+    citations: 100,
+    hIndex: 6,
+    i10Index: 3
   },
   bio: "Hi! I am a Ph.D. researcher at the University of Alabama, specializing in Educational Research Methods. My work centers on leveraging process data to enhance test security and provide deeper assessment insights.",
   interests: [
@@ -66,8 +66,11 @@ export const PROFILE: ProfileData = {
     }
   ],
   publications: [
+    {"id": "p11", "category": "in-press", "title": "Detecting back random responding with change point analysis: An iterative purification perspective", "citation": "Li, Y., **Chen, Q.**, Zhou, Z., & Li, Z. (in press). Detecting back random responding with change point analysis: An iterative purification perspective. *Acta Psychologica Sinica*.", "doi": "https://doi.org/10.3724/SP.J.1041.2026.110"},
+    {"id": "p12", "year": 2026, "category": "chapter", "title": "Detection of aberrant responding", "citation": "Man, K., Toton, S., Gorney, K., & **Chen, Q.** (2026). Detection of aberrant responding. In *Reference Module in Social Sciences* [Online reference chapter]. Elsevier.", "doi": "https://doi.org/10.1016/B978-0-443-26629-4.00150-7"},
     {
       id: "p0",
+      category: "under-review",
       year: 2026,
       title: "Multi-source process data boosts Bayesian item compromise detection",
       citation: "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (under review). Multi-source process data boosts Bayesian item compromise detection: Integrating responses, response times, and fixation counts. *Psychometrika*."
@@ -84,14 +87,14 @@ export const PROFILE: ProfileData = {
       id: "p2",
       year: 2023,
       title: "Binary modeling of action sequences in problem-solving tasks",
-      citation: "Fu, Y., **Chen, Q.**, & Zhan, P. (2023). Binary modeling of action sequences in problem-solving tasks: One- and two-parameter action sequence model. *Acta Psychologica Sinica*, *55*(8), 1383.",
+      citation: "Fu, Y., **Chen, Q.**, & Zhan, P. (2023). Binary modeling of action sequences in problem-solving tasks: One- and two-parameter action sequence model. *Acta Psychologica Sinica*, *55*(8), 1383–1396.",
       doi: "https://doi.org/10.3724/SP.J.1041.2023.01383"
     },
     {
       id: "p3",
       year: 2026,
       title: "Implementing cognitive component constraints in short-form Raven's APM",
-      citation: "Zhan, P., **Chen, Q.**, Man, K., & Hao, N. (2026). Implementing cognitive component constraints in the development and validation of short-form Raven's Advanced Progressive Matrices based on item response theory. *Current Psychology*, *45*(4), 418. *[Co-first author]*",
+      citation: "Zhan, P., **Chen, Q.**, Man, K., & Hao, N. (2026). Implementing cognitive component constraints in the development and validation of short-form Raven's Advanced Progressive Matrices based on item response theory. *Current Psychology*, *45*(4), Article 418. *[Co-first author]*",
       doi: "https://doi.org/10.1007/s12144-026-09075-9",
       jcr: "Q1"
     },
@@ -122,7 +125,7 @@ export const PROFILE: ProfileData = {
       id: "p7",
       year: 2024,
       title: "Development and validation of two shortened ASI-3 scales",
-      citation: "Luo, Y., **Chen, Q.**, Chen, J., & Zhan, P. (2024). Development and validation of two shortened anxiety sensitivity index-3 scales based on item response theory. *Humanities and Social Sciences Communications*, *11*, 1078.",
+      citation: "Luo, Y., **Chen, Q.**, Chen, J., & Zhan, P. (2024). Development and validation of two shortened anxiety sensitive index-3 scales based on item response theory. *Humanities and Social Sciences Communications*, *11*, 1078.",
       doi: "https://doi.org/10.1057/s41599-024-03615-z",
       jcr: "Q1"
     },
@@ -154,13 +157,16 @@ export const PROFILE: ProfileData = {
   projects: [],
   workshops: [
     "Man, K., Toton, S., Gorney, K., & **Chen, Q.** (2025, April). *Applying Data Mining Methods to Detect Test Fraud* [Workshop]. NCME 2025 Annual Meeting, Denver, CO, United States.",
-    "Man, K., Toton, S., Gorney, K., Li, J., & **Chen, Q.** (2026, April). *Applying Data Mining in Multi-Agent Systems for Test Fraud Detection* [Workshop]. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
+    "Man, K., Toton, S., Gorney, K., Li, J., & **Chen, Q.** (2026, April 8). *Applying Data Mining in Multi-Agent Systems for Test Fraud Detection* [Four-hour training session]. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
   ],
   presentations: [
-    "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (2026, April 8–11). *Multi-source process data boosts item compromise detection*. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
-    "Man, K., **Chen, Q.**, & Li, J. (2026, April 10). *Assessing pre-knowledge cheating via innovative measures*. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
+    "Zhan, P., Chu, G., & **Chen, Q.** (2026, July 21). *Teamwork cognitive diagnostic modeling for dyadic agreement-accuracy responses* [Symposium presentation; co-author]. International Meeting of the Psychometric Society, Seoul, Republic of Korea.",
+    "Li, J., **Chen, Q.**, & Man, K. (2026, October 7). *PsyMAS: A human-in-the-loop multi-agent system for auditable test security* [Paper presentation]. NCME AIME-Con, Pittsburgh, PA, United States.",
+    "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (2026, April 9). *Multi-source process data boosts item compromise detection* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
+    "Man, K., **Chen, Q.**, & Li, J. (2026, April 10). *Assessing pre-knowledge cheating via innovative measures* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
   ],
   awards: [
+    "AERA Cognition and Assessment SIG Travel Award (2026) — $600.",
     "Graduate Council Fellowship (2024–2025), The University of Alabama — University-level merit fellowship awarded via departmental nomination, providing full tuition scholarship and competitive stipend for exceptional research potential."
   ],
   skills: [

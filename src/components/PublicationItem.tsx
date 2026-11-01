@@ -7,9 +7,7 @@ interface Props {
   index: number;
 }
 
-export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
-  // Function to parse bold text in markdown style **text**
-  const renderCitation = (text: string) => {
+export const renderCitation = (text: string) => {
     const parts = text.split(/(\*\*.*?\*\*|\*.*?\*)/g);
     return parts.map((part, i) => {
       if (part.startsWith('**') && part.endsWith('**')) {
@@ -22,17 +20,20 @@ export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
     });
   };
 
+
+export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
+
   return (
     <div className="mb-6 p-4 bg-white rounded-lg shadow-sm border border-slate-200 hover:border-crimson-200 transition-colors group">
       <div className="flex gap-4">
         <div className="text-crimson-800 font-bold font-serif opacity-50 text-lg select-none">
           {index + 1}.
         </div>
-        <div className="flex-1">
+        <div className="flex-1 min-w-0 break-words">
           <p className="text-slate-700 leading-relaxed text-sm md:text-base">
             {renderCitation(pub.citation)}
           </p>
-          
+
           <div className="flex flex-wrap items-center gap-3 mt-3">
              {/* Ranking Tags */}
              {pub.jcr && (
@@ -48,9 +49,10 @@ export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
 
              {/* DOI Link */}
              {pub.doi && (
-              <a 
-                href={pub.doi} 
-                target="_blank" 
+              <a
+                href={pub.doi}
+                aria-label={`View DOI: ${pub.title}`}
+                target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-crimson-600 hover:text-crimson-800 hover:underline transition-colors ml-auto md:ml-0"
               >
