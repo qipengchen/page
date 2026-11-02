@@ -29,7 +29,7 @@ export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
         <div className="text-crimson-800 font-bold font-serif opacity-50 text-lg select-none">
           {index + 1}.
         </div>
-        <div className="flex-1 min-w-0 break-words">
+        <div className="flex-1">
           <p className="text-slate-700 leading-relaxed text-sm md:text-base">
             {renderCitation(pub.citation)}
           </p>
@@ -51,7 +51,6 @@ export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
              {pub.doi && (
               <a
                 href={pub.doi}
-                aria-label={`View DOI: ${pub.title}`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-crimson-600 hover:text-crimson-800 hover:underline transition-colors ml-auto md:ml-0"

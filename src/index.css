@@ -20,11 +20,3 @@
   .delay-300 { animation-delay: 300ms; }
   .delay-400 { animation-delay: 400ms; }
 }
-html { scroll-behavior: smooth; }
-a:focus-visible, button:focus-visible { outline: 3px solid #b91c1c; outline-offset: 4px; }
-.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px; background: white; color: #111827; transform: translateY(-160%); }
-.skip-link:focus { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}

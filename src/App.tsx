@@ -6,15 +6,15 @@ import { GoogleScholarStats } from './components/GoogleScholarStats';
 import { PROFILE } from './data';
 import { Briefcase, Award, Download } from 'lucide-react';
 
-
+type ViewState = 'home' | 'blog';
 
 function App() {
   const [activeSection, setActiveSection] = useState('about');
-
+  const [currentView, setCurrentView] = useState<ViewState>('home');
 
   // Scroll observer only active when in home view
   useEffect(() => {
-
+    if (currentView !== 'home') return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -24,7 +24,7 @@ function App() {
           }
         });
       },
-      { threshold: 0, rootMargin: "-10% 0px -50% 0px" }
+      { threshold: 0.25, rootMargin: "-10% 0px -50% 0px" }
     );
 
     document.querySelectorAll('section[id]').forEach((section) => {
@@ -32,25 +32,46 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [currentView]);
 
+  const handleNavigate = (id: string) => {
+    if (id === 'blog') {
+      // Open the Quarto blog home page in a new tab, relative to the current site root.
+      // On GitHub Pages (https://qipengchen.github.io/page/), 'blog/' -> /page/blog/
+      // On local dev (http://localhost:5173/), 'blog/' -> /blog/ (no content, which is acceptable).
+      window.open('blog/', '_blank', 'noopener,noreferrer');
+      return;
+    } else {
+      setCurrentView('home');
+      // If we are already home, just scroll, otherwise wait for render then scroll
+      if (currentView === 'home') {
+        const element = document.getElementById(id);
+        element?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+           const element = document.getElementById(id);
+           element?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+      setActiveSection(id);
+    }
+  };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen bg-slate-50">
-      <a href="#main-content" className="skip-link">Skip to content</a>
+    <div className="flex flex-col lg:flex-row min-h-screen bg-slate-50 transition-all duration-500">
       {/* Sidebar Navigation */}
-      <Sidebar 
-        profile={PROFILE} 
-        activeSection={activeSection} 
-        onNavigate={setActiveSection}
+      <Sidebar
+        profile={PROFILE}
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
         isCollapsed={false}
       />
 
       {/* Main Content Area */}
-      <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 p-6 md:p-12 lg:px-16 lg:py-12 overflow-y-auto min-h-screen hide-scrollbar relative">
-        
+      <main className="flex-1 p-6 md:p-12 lg:px-16 lg:py-12 overflow-y-auto min-h-screen hide-scrollbar relative transition-all duration-500">
+
         {/* HOME VIEW */}
-        {(
+        {currentView === 'home' && (
           <div className="animate-fade-in-up">
             {/* About Section */}
             <section id="about" className="mb-20 pt-10 lg:pt-0 max-w-4xl mx-auto scroll-mt-20">
@@ -81,7 +102,7 @@ function App() {
                      ))}
                    </div>
                 </div>
-                
+
                 <div className="flex flex-col gap-6">
                    {/* Research Interests - Moved here */}
                    <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm hover:border-crimson-200 transition-colors">
@@ -95,8 +116,8 @@ function App() {
                       </div>
                    </div>
                    {PROFILE.scholar && (
-                    <GoogleScholarStats 
-                      scholar={PROFILE.scholar} 
+                    <GoogleScholarStats
+                      scholar={PROFILE.scholar}
                       profileUrl={PROFILE.socials.googleScholar}
                     />
                    )}
@@ -105,14 +126,15 @@ function App() {
                      <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
                        <Download size={18} /> Download CV
                      </h3>
-                     <p className="text-sm text-slate-500 mb-4">Updated CV · PDF · 3 pages.</p>
+                     <p className="text-sm text-slate-500 mb-4">Get the full detailed resume in PDF format.</p>
                      {/* CHANGE THE HREF BELOW TO YOUR CV PATH */}
-                     <a 
-                       href="./cv.pdf" 
-                       download="Qipeng-Chen-CV.pdf"
+                     <a
+                       href="./cv.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
                        className="block text-center bg-slate-900 text-white px-4 py-2 rounded text-sm font-semibold hover:bg-crimson-700 transition-colors w-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 duration-200"
                      >
-                       Download CV (PDF)
+                       Download PDF
                      </a>
                    </div>
                 </div>
@@ -127,22 +149,14 @@ function App() {
                 <h2 className="text-3xl font-serif font-bold text-slate-900">Publications</h2>
                 <span className="text-slate-400 text-sm font-mono bg-slate-100 px-2 py-1 rounded-full">{PROFILE.publications.length} Total</span>
               </div>
-              {([
-                ['under-review', 'Manuscripts under review'],
-                ['in-press', 'Accepted / in press'],
-                ['journal', 'Journal articles'],
-                ['chapter', 'Book chapters'],
-              ] as const).map(([category, label]) => {
-                const publications = PROFILE.publications.filter(pub => (pub.category ?? 'journal') === category).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
-                return <div key={category} className="mb-10">
-                  <h3 className="text-xl font-serif font-bold text-slate-900 mb-4">{label}</h3>
-                  {publications.map((pub, index) => <PublicationItem key={pub.id} pub={pub} index={index} />)}
-                </div>;
-              })}
-            </section>
-            <section id="conferences" className="mb-20 max-w-4xl mx-auto scroll-mt-8">
-              <h2 className="text-3xl font-serif font-bold text-slate-900 mb-4">Conferences & Workshops</h2>
-              <p className="text-sm text-slate-600 mb-8">Authored and co-authored conference contributions and training sessions.</p>
+              <div className="space-y-2">
+                {PROFILE.publications.map((pub, index) => (
+                  <div key={pub.id} className={`animate-fade-in-up`} style={{ animationDelay: `${index * 100}ms` }}>
+                    <PublicationItem pub={pub} index={index} />
+                  </div>
+                ))}
+              </div>
+
               <div className="mt-12 animate-fade-in-up delay-300">
                 <h3 className="text-xl font-serif font-bold text-slate-900 mb-6 pl-4 border-l-4 border-slate-200">Conference Presentations</h3>
                 <ul className="list-none space-y-4 text-slate-700">
@@ -154,7 +168,7 @@ function App() {
                 </ul>
               </div>
               <div className="mt-12 animate-fade-in-up delay-300">
-                <h3 className="text-xl font-serif font-bold text-slate-900 mb-6 pl-4 border-l-4 border-slate-200">Workshops & Training</h3>
+                <h3 className="text-xl font-serif font-bold text-slate-900 mb-6 pl-4 border-l-4 border-slate-200">Workshop Presentations</h3>
                 <ul className="list-none space-y-4 text-slate-700">
                    {PROFILE.workshops.map((ws, i) => (
                      <li key={i} className="bg-white p-4 rounded-lg shadow-sm border border-slate-100 text-sm md:text-base leading-relaxed hover:border-crimson-100 transition-colors">
@@ -169,8 +183,8 @@ function App() {
 
             {/* Projects & Awards Section */}
             <section id="projects" className="mb-20 max-w-5xl mx-auto scroll-mt-20">
-              <h2 className="text-3xl font-serif font-bold text-slate-900 mb-8 animate-slide-in-right">{PROFILE.projects.length ? 'Projects & Awards' : 'Awards & Honors'}</h2>
-              
+              <h2 className="text-3xl font-serif font-bold text-slate-900 mb-8 animate-slide-in-right">Projects & Awards</h2>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {PROFILE.projects.map((proj, i) => (
                   <div key={i} className="group bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col hover:border-crimson-200 hover:shadow-lg transition-all duration-300 animate-fade-in-up" style={{ animationDelay: `${i * 150}ms` }}>
@@ -189,10 +203,10 @@ function App() {
               </div>
 
               <div className="bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-100 rounded-xl p-8 shadow-sm animate-fade-in-up delay-300">
-                {PROFILE.projects.length > 0 && <h3 className="flex items-center gap-2 font-bold text-yellow-800 mb-6">
+                <h3 className="flex items-center gap-2 font-bold text-yellow-800 mb-6">
                   <Award size={24} />
                   Awards & Honors
-                </h3>}
+                </h3>
                 <ul className="space-y-4">
                   {PROFILE.awards.map((award, i) => (
                     <li key={i} className="flex items-start gap-3 text-slate-700">
@@ -229,9 +243,9 @@ function App() {
                             "SQL": "https://en.wikipedia.org/wiki/SQL"
                         };
                         const url = skillUrlMap[item];
-                        
+
                         return url ? (
-                          <a 
+                          <a
                             key={idx}
                             href={url}
                             target="_blank"
@@ -262,15 +276,15 @@ function App() {
                   <div key={i} className="relative pl-8 animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
                     {/* Timeline Dot */}
                     <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-crimson-500"></div>
-                    
+
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
                       <h3 className="text-xl font-bold text-slate-800">{exp.role}</h3>
                       <span className="font-mono text-sm text-slate-500 bg-slate-100 px-2 py-1 rounded">{exp.period}</span>
                     </div>
-                    
+
                     <div className="text-crimson-700 font-medium mb-1">{exp.company} <span className="text-slate-400 text-sm font-normal">• {exp.type}</span></div>
                     <div className="text-sm text-slate-500 mb-4">{exp.location}</div>
-                    
+
                     <p className="text-slate-600 leading-relaxed text-sm md:text-base">
                       {exp.description}
                     </p>

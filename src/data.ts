@@ -66,8 +66,6 @@ export const PROFILE: ProfileData = {
     }
   ],
   publications: [
-    {"id": "p11", "category": "in-press", "title": "Detecting back random responding with change point analysis: An iterative purification perspective", "citation": "Li, Y., **Chen, Q.**, Zhou, Z., & Li, Z. (in press). Detecting back random responding with change point analysis: An iterative purification perspective. *Acta Psychologica Sinica*.", "doi": "https://doi.org/10.3724/SP.J.1041.2026.110"},
-    {"id": "p12", "year": 2026, "category": "chapter", "title": "Detection of aberrant responding", "citation": "Man, K., Toton, S., Gorney, K., & **Chen, Q.** (2026). Detection of aberrant responding. In *Reference Module in Social Sciences* [Online reference chapter]. Elsevier.", "doi": "https://doi.org/10.1016/B978-0-443-26629-4.00150-7"},
     {
       id: "p0",
       category: "under-review",
@@ -152,7 +150,9 @@ export const PROFILE: ProfileData = {
       citation: "Yu, X., Zhan, P., & **Chen, Q.** (2023). Don't worry about the anchor-item setting in longitudinal learning diagnostic assessments. *Frontiers in Psychology*, *14*, 1112463.",
       doi: "https://doi.org/10.3389/fpsyg.2023.1112463",
       jcr: "Q1"
-    }
+    },
+    {"id": "p11", "category": "in-press", "title": "Detecting back random responding with change point analysis: An iterative purification perspective", "citation": "Li, Y., **Chen, Q.**, Zhou, Z., & Li, Z. (in press). Detecting back random responding with change point analysis: An iterative purification perspective. *Acta Psychologica Sinica*.", "doi": "https://doi.org/10.3724/SP.J.1041.2026.110"},
+    {"id": "p12", "year": 2026, "category": "chapter", "title": "Detection of aberrant responding", "citation": "Man, K., Toton, S., Gorney, K., & **Chen, Q.** (2026). Detection of aberrant responding. In *Reference Module in Social Sciences* [Online reference chapter]. Elsevier.", "doi": "https://doi.org/10.1016/B978-0-443-26629-4.00150-7"}
   ],
   projects: [],
   workshops: [
@@ -160,10 +160,10 @@ export const PROFILE: ProfileData = {
     "Man, K., Toton, S., Gorney, K., Li, J., & **Chen, Q.** (2026, April 8). *Applying Data Mining in Multi-Agent Systems for Test Fraud Detection* [Four-hour training session]. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
   ],
   presentations: [
+    "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (2026, April 9). *Multi-source process data boosts item compromise detection* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
+    "Man, K., **Chen, Q.**, & Li, J. (2026, April 10). *Assessing pre-knowledge cheating via innovative measures* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
     "Zhan, P., Chu, G., & **Chen, Q.** (2026, July 21). *Teamwork cognitive diagnostic modeling for dyadic agreement-accuracy responses* [Symposium presentation; co-author]. International Meeting of the Psychometric Society, Seoul, Republic of Korea.",
     "Li, J., **Chen, Q.**, & Man, K. (2026, October 7). *PsyMAS: A human-in-the-loop multi-agent system for auditable test security* [Paper presentation]. NCME AIME-Con, Pittsburgh, PA, United States.",
-    "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (2026, April 9). *Multi-source process data boosts item compromise detection* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
-    "Man, K., **Chen, Q.**, & Li, J. (2026, April 10). *Assessing pre-knowledge cheating via innovative measures* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
   ],
   awards: [
     "AERA Cognition and Assessment SIG Travel Award (2026) — $600.",
