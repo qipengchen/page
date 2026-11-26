@@ -68,10 +68,10 @@ export const PROFILE: ProfileData = {
   publications: [
     {
       id: "p0",
-      category: "under-review",
+      category: "in-press",
       year: 2026,
-      title: "Multi-source process data boosts Bayesian item compromise detection",
-      citation: "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (under review). Multi-source process data boosts Bayesian item compromise detection: Integrating responses, response times, and fixation counts. *Psychometrika*."
+      title: "Multi-source Process Data Boosts Bayesian Item Compromise Detection: Integrating Responses, Response Times, and Fixation Counts",
+      citation: "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (in press). Multi-source process data boosts Bayesian item compromise detection: Integrating responses, response times, and fixation counts. *Psychometrika*."
     },
     {
       id: "p1",
