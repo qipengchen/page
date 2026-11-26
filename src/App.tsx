@@ -4,9 +4,18 @@ import { Sidebar } from './components/Sidebar';
 import { PublicationItem, renderCitation } from './components/PublicationItem';
 import { GoogleScholarStats } from './components/GoogleScholarStats';
 import { PROFILE } from './data';
+import type { Publication } from './types';
 import { Briefcase, Award, Download } from 'lucide-react';
 
 type ViewState = 'home' | 'blog';
+
+const publicationGroup = ({ category }: Publication) =>
+  category === 'in-press' ? 0 : category === 'under-review' ? 2 : 1;
+
+// Keep accepted work first; order published work by its citation year.
+const publications = [...PROFILE.publications].sort((a, b) =>
+  publicationGroup(a) - publicationGroup(b) || (b.year ?? 0) - (a.year ?? 0)
+);
 
 function App() {
   const [activeSection, setActiveSection] = useState('about');
@@ -147,10 +156,10 @@ function App() {
             <section id="publications" className="mb-20 max-w-4xl mx-auto scroll-mt-20">
               <div className="flex items-baseline justify-between mb-8 animate-slide-in-right">
                 <h2 className="text-3xl font-serif font-bold text-slate-900">Publications</h2>
-                <span className="text-slate-400 text-sm font-mono bg-slate-100 px-2 py-1 rounded-full">{PROFILE.publications.length} Total</span>
+                <span className="text-slate-400 text-sm font-mono bg-slate-100 px-2 py-1 rounded-full">{publications.length} Total</span>
               </div>
               <div className="space-y-2">
-                {PROFILE.publications.map((pub, index) => (
+                {publications.map((pub, index) => (
                   <div key={pub.id} className={`animate-fade-in-up`} style={{ animationDelay: `${index * 100}ms` }}>
                     <PublicationItem pub={pub} index={index} />
                   </div>
