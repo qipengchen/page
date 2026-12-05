@@ -47,15 +47,15 @@ export const PublicationItem: React.FC<Props> = ({ pub, index }) => {
                </span>
              )}
 
-             {/* DOI Link */}
-             {pub.doi && (
+             {/* Publication link */}
+             {(pub.doi || pub.url) && (
               <a
-                href={pub.doi}
+                href={pub.doi || pub.url}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-crimson-600 hover:text-crimson-800 hover:underline transition-colors ml-auto md:ml-0"
               >
-                View DOI <ExternalLink size={10} />
+                {pub.doi ? 'View DOI' : 'View article'} <ExternalLink size={10} />
               </a>
             )}
           </div>
