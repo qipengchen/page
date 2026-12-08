@@ -164,6 +164,7 @@ export const PROFILE: ProfileData = {
     "Man, K., Toton, S., Gorney, K., Li, J., & **Chen, Q.** (2026, April 8). *Applying Data Mining in Multi-Agent Systems for Test Fraud Detection* [Four-hour training session]. NCME 2026 Annual Meeting, Los Angeles, CA, United States."
   ],
   presentations: [
+    "*Importance-Weighted Autoencoder Estimation of Multidimensional Mixture Hierarchical Models for Detecting Aberrant Responding* [Accepted for presentation in a paper session]. 2027 NCME Annual Meeting, Toronto, ON, Canada.",
     "**Chen, Q.**, Man, K., Zhang, S., & Harring, J. R. (2026, April 9). *Multi-source process data boosts item compromise detection* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
     "Man, K., **Chen, Q.**, & Li, J. (2026, April 10). *Assessing pre-knowledge cheating via innovative measures* [Paper presentation]. NCME 2026 Annual Meeting, Los Angeles, CA, United States.",
     "Zhan, P., Chu, G., & **Chen, Q.** (2026, July 21). *Teamwork cognitive diagnostic modeling for dyadic agreement-accuracy responses* [Symposium presentation; co-author]. International Meeting of the Psychometric Society, Seoul, Republic of Korea.",
