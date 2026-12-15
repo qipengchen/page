@@ -9,10 +9,10 @@ import { Briefcase, Award, Download } from 'lucide-react';
 
 type ViewState = 'home' | 'blog';
 
-const publicationGroup = ({ category }: Publication) =>
-  category === 'in-press' ? 0 : category === 'under-review' ? 2 : 1;
+const publicationGroup = ({ id, category }: Publication) =>
+  id === "p0" ? -1 : category === 'in-press' ? 0 : category === 'under-review' ? 2 : 1;
 
-// Keep accepted work first; order published work by its citation year.
+// Pin the featured paper; keep the existing ordering for all other work.
 const publications = [...PROFILE.publications].sort((a, b) =>
   publicationGroup(a) - publicationGroup(b) || (b.year ?? 0) - (a.year ?? 0)
 );
